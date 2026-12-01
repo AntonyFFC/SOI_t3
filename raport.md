@@ -25,75 +25,75 @@ Uruchomienie: `./bufor 1`, `./bufor 2`, `./bufor 3`.
 
 ### Wariant 1 – równowaga
 
-```
-PRODUCENCI                              KONSUMENCI
- it |   P1    |   P2    |   P3          it |   K1    |   K2    |   K3
-----+---------+---------+---------     ----+---------+---------+---------
-  1 | +3 OK   | +1 OK   | +3 OK          1 | -2 OK   | -3 OK   | -1 OK
-  2 | +2 OK   | +1 OK   | +3 OK          2 | -1 OK   | -3 OK   | -1 OK
-  3 | +1 OK   | +3 OK   | +1 OK          3 | -4 OK*  | -2 OK*  | -4 OK
-  4 | +1 OK   | +3 OK   | +2 OK          4 | -1 OK*  | -4 OK*  | -2 OK
-  5 | +1 OK   | +4 OK   | +3 OK          5 | -3 OK   | -2 OK*  | -1 OK
-  6 | +4 OK   | +4 OK   | +4 OK          6 | -4 OK   | -4 OK*  | -4 OK*
-  7 | +2 OK   | +3 OK   | +4 OK          7 | -3 OK   | -1 OK   | -2 OK
-  8 | +2 OK   | +3 OK   | +4 OK          8 | -3 OK   | -4 OK   | -1 OK
-  9 | +3 OK   | +3 OK   | +3 OK          9 | -4 OK*  | -4 NIE  | -4 OK
- 10 | +1 OK   | +2 OK   | +2 OK         10 | -2 OK   | -3 OK   | -3 OK
-```
+<img src="wynik_1.png" class="wynik">
 
-Fragment przebiegu – konsument czeka, aż producent dołoży brakujące elementy:
+Fragment logu – bufor pełny, producenci czekają, aż konsument zrobi miejsce:
 
 ```
-K1 it 3: chce -4  stan  3        czeka
-P2 it 2: chce +1  stan  3 ->  4  OK
-K1 it 3: chce -4  stan  4 ->  0  OK
+Wariant 1 (rownowaga): P=3 K=3 M=10 porcja P=1..4 K=1..4 ziarno=1796134260
+...
+P3 it 3: chce +4  stan  6 -> 10  OK
+P2 it 3: chce +1  stan 10        czeka
+P3 it 4: chce +3  stan 10        czeka
+K1 it 3: chce -2  stan 10 ->  8  OK
+P2 it 3: chce +1  stan  8 ->  9  OK
+K3 it 2: chce -4  stan  9 ->  5  OK
+P3 it 4: chce +3  stan  5 ->  8  OK
+...
+K2 it10: chce -3  stan  4 ->  1  OK
+K1 it10: chce -2  stan  1        czeka
+K1 it10: chce -2  stan  1        NIE (rezygnuje)
 ```
 
-Konsumenci czasem czekają, ale prawie zawsze dostają całą porcję (`OK*`). Jedyne `NIE` (K2, przebieg 9) pojawia się, gdy producenci już skończyli, a w buforze zostały 3 elementy zamiast 4.
+Producenci czekają tylko wtedy, gdy bufor jest prawie pełny, a konsumenci, gdy jest prawie pusty (`OK*`). Jedyne `NIE` (K1, przebieg 10) pojawia się, gdy producenci już skończyli, a w buforze został 1 element zamiast 2. Bilans się zgadza: wyprodukowano 77, wyjęto 76, w buforze został 1.
 
 ### Wariant 2 – nierównowaga (1 producent, 3 konsumentów)
 
+<img src="wynik_2.png" class="wynik">
+
+Fragment logu – trzech konsumentów czeka na jednego producenta, a po jego ostatnim przebiegu zostają już tylko rezygnacje:
+
 ```
-PRODUCENCI       KONSUMENCI
- it |   P1        it |   K1    |   K2    |   K3
-----+---------   ----+---------+---------+---------
-  1 | +1 OK        1 | -3 OK*  | -1 OK   | -3 OK*
-  2 | +1 OK        2 | -3 OK*  | -1 OK   | -3 OK*
-  3 | +3 OK        3 | -2 OK*  | -4 OK*  | -2 OK*
-  4 | +3 OK        4 | -4 NIE  | -2 OK*  | -4 NIE
-  5 | +4 OK        5 | -2 OK   | -1 OK*  | -4 NIE
-  6 | +4 OK        6 | -4 NIE  | -4 NIE  | -4 NIE
-  7 | +3 OK        7 | -1 NIE  | -2 NIE  | -3 NIE
-  8 | +3 OK        8 | -4 NIE  | -1 NIE  | -2 NIE
-  9 | +3 OK        9 | -4 NIE  | -4 NIE  | -4 NIE
- 10 | +2 OK       10 | -3 NIE  | -3 NIE  | -4 NIE
+Wariant 2 (nierownowaga): P=1 K=3 M=10 porcja P=1..4 K=1..4 ziarno=1796134291
+...
+K1 it 4: chce -3  stan  0        czeka
+K2 it 3: chce -4  stan  0        czeka
+K3 it 4: chce -3  stan  0        czeka
+P1 it 8: chce +4  stan  0 ->  4  OK
+K2 it 3: chce -4  stan  4 ->  0  OK
+P1 it 9: chce +3  stan  0 ->  3  OK
+K1 it 4: chce -3  stan  3 ->  0  OK
+K2 it 4: chce -1  stan  0        czeka
+P1 it10: chce +3  stan  0 ->  3  OK
+K3 it 4: chce -3  stan  3 ->  0  OK
+K3 it 5: chce -3  stan  0        czeka
+K1 it 5: chce -2  stan  0        czeka
+K2 it 4: chce -1  stan  0        NIE (rezygnuje)
 ```
 
-Producent nigdy nie czeka, konsumenci prawie zawsze. Wyprodukowano 27 elementów i wyjęto dokładnie 27 (10 + 9 + 8). Po zakończeniu pracy producenta bufor jest pusty i dalsze próby kończą się `NIE`.
+Producent nigdy nie czeka, konsumenci prawie zawsze. Wyprodukowano 31 elementów i wyjęto dokładnie 31 (10 + 10 + 11). Po zakończeniu pracy producenta bufor jest pusty i dalsze próby kończą się `NIE`.
 
 ### Wariant 3 – system sam się blokuje
 
-```
-PRODUCENCI                              KONSUMENCI
- it |   P1    |   P2    |   P3          it |   K1    |   K2    |   K3
-----+---------+---------+---------     ----+---------+---------+---------
-  1 | +4 OK   | +4 OK*  | +4 NIE         1 | -3 OK   | -3 OK*  | -3 NIE
-  2 | +4 NIE  | +4 NIE  | +4 NIE         2 | -3 NIE  | -3 NIE  | -3 NIE
-  3 | +4 NIE  | +4 NIE  | +4 NIE         3 | -3 NIE  | -3 NIE  | -3 NIE
- ...    (przebiegi 4–10 identyczne: same NIE)
-```
+<img src="wynik_3.png" class="wynik">
 
-Początek przebiegu:
+Początek logu – po czterech operacjach stan 2 i wszyscy czekają:
 
 ```
+Wariant 3 (blokada): P=3 K=3 M=5 porcja P=4..4 K=3..3 ziarno=1796134316
 P1 it 1: chce +4  stan  0 ->  4  OK
+P2 it 1: chce +4  stan  4        czeka
+P3 it 1: chce +4  stan  4        czeka
 K1 it 1: chce -3  stan  4 ->  1  OK
+K2 it 1: chce -3  stan  1        czeka
+K3 it 1: chce -3  stan  1        czeka
 P2 it 1: chce +4  stan  1 ->  5  OK
 K2 it 1: chce -3  stan  5 ->  2  OK
-K1 it 2: chce -3  stan  2        czeka
-K2 it 2: chce -3  stan  2        czeka
 P2 it 2: chce +4  stan  2        czeka
+K1 it 2: chce -3  stan  2        czeka
 P1 it 2: chce +4  stan  2        czeka
+K2 it 2: chce -3  stan  2        czeka
+P3 it 1: chce +4  stan  2        NIE (rezygnuje)
 ```
 
 Kolejność stanów jest wymuszona niezależnie od kolejności wątków: 0 → 4 → 1 → 5 → 2. W stanie 2 producent potrzebuje `stan ≤ 1`, a konsument `stan ≥ 3`, więc wszyscy czekają na siebie nawzajem. Bez timeoutu program wisiałby w nieskończoność.
