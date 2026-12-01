@@ -1,0 +1,151 @@
+Wariant 3 (blokada): P=3 K=3 M=5 porcja P=4..4 K=3..3 ziarno=1796120907
+
+P1 it 1: chce +4  stan  0 ->  4  OK
+P2 it 1: chce +4  stan  4        czeka
+P3 it 1: chce +4  stan  4        czeka
+K1 it 1: chce -3  stan  4 ->  1  OK
+K2 it 1: chce -3  stan  1        czeka
+K3 it 1: chce -3  stan  1        czeka
+P2 it 1: chce +4  stan  1 ->  5  OK
+K2 it 1: chce -3  stan  5 ->  2  OK
+K1 it 2: chce -3  stan  2        czeka
+K2 it 2: chce -3  stan  2        czeka
+P2 it 2: chce +4  stan  2        czeka
+P1 it 2: chce +4  stan  2        czeka
+P3 it 1: chce +4  stan  2        NIE (rezygnuje)
+K3 it 1: chce -3  stan  2        NIE (rezygnuje)
+K1 it 2: chce -3  stan  2        NIE (rezygnuje)
+K2 it 2: chce -3  stan  2        NIE (rezygnuje)
+P2 it 2: chce +4  stan  2        NIE (rezygnuje)
+K2 it 3: chce -3  stan  2        czeka
+P2 it 3: chce +4  stan  2        czeka
+K3 it 2: chce -3  stan  2        czeka
+P1 it 2: chce +4  stan  2        NIE (rezygnuje)
+K1 it 3: chce -3  stan  2        czeka
+P3 it 2: chce +4  stan  2        czeka
+P1 it 3: chce +4  stan  2        czeka
+K2 it 3: chce -3  stan  2        NIE (rezygnuje)
+P2 it 3: chce +4  stan  2        NIE (rezygnuje)
+P2 it 4: chce +4  stan  2        czeka
+K3 it 2: chce -3  stan  2        NIE (rezygnuje)
+K1 it 3: chce -3  stan  2        NIE (rezygnuje)
+P3 it 2: chce +4  stan  2        NIE (rezygnuje)
+P3 it 3: chce +4  stan  2        czeka
+P1 it 3: chce +4  stan  2        NIE (rezygnuje)
+K2 it 4: chce -3  stan  2        czeka
+K3 it 3: chce -3  stan  2        czeka
+P1 it 4: chce +4  stan  2        czeka
+K1 it 4: chce -3  stan  2        czeka
+P2 it 4: chce +4  stan  2        NIE (rezygnuje)
+P2 it 5: chce +4  stan  2        czeka
+P3 it 3: chce +4  stan  2        NIE (rezygnuje)
+K2 it 4: chce -3  stan  2        NIE (rezygnuje)
+K3 it 3: chce -3  stan  2        NIE (rezygnuje)
+P1 it 4: chce +4  stan  2        NIE (rezygnuje)
+P3 it 4: chce +4  stan  2        czeka
+K1 it 4: chce -3  stan  2        NIE (rezygnuje)
+P1 it 5: chce +4  stan  2        czeka
+K3 it 4: chce -3  stan  2        czeka
+K1 it 5: chce -3  stan  2        czeka
+K2 it 5: chce -3  stan  2        czeka
+P2 it 5: chce +4  stan  2        NIE (rezygnuje)
+P2 it 6: chce +4  stan  2        czeka
+P3 it 4: chce +4  stan  2        NIE (rezygnuje)
+P3 it 5: chce +4  stan  2        czeka
+P1 it 5: chce +4  stan  2        NIE (rezygnuje)
+K3 it 4: chce -3  stan  2        NIE (rezygnuje)
+K3 it 5: chce -3  stan  2        czeka
+K1 it 5: chce -3  stan  2        NIE (rezygnuje)
+K2 it 5: chce -3  stan  2        NIE (rezygnuje)
+K1 it 6: chce -3  stan  2        czeka
+K2 it 6: chce -3  stan  2        czeka
+P1 it 6: chce +4  stan  2        czeka
+P2 it 6: chce +4  stan  2        NIE (rezygnuje)
+P2 it 7: chce +4  stan  2        czeka
+P3 it 5: chce +4  stan  2        NIE (rezygnuje)
+K3 it 5: chce -3  stan  2        NIE (rezygnuje)
+K1 it 6: chce -3  stan  2        NIE (rezygnuje)
+P3 it 6: chce +4  stan  2        czeka
+K2 it 6: chce -3  stan  2        NIE (rezygnuje)
+K1 it 7: chce -3  stan  2        czeka
+K2 it 7: chce -3  stan  2        czeka
+K3 it 6: chce -3  stan  2        czeka
+P1 it 6: chce +4  stan  2        NIE (rezygnuje)
+P1 it 7: chce +4  stan  2        czeka
+P2 it 7: chce +4  stan  2        NIE (rezygnuje)
+P3 it 6: chce +4  stan  2        NIE (rezygnuje)
+P3 it 7: chce +4  stan  2        czeka
+P2 it 8: chce +4  stan  2        czeka
+K1 it 7: chce -3  stan  2        NIE (rezygnuje)
+K2 it 7: chce -3  stan  2        NIE (rezygnuje)
+K3 it 6: chce -3  stan  2        NIE (rezygnuje)
+K3 it 7: chce -3  stan  2        czeka
+K1 it 8: chce -3  stan  2        czeka
+P1 it 7: chce +4  stan  2        NIE (rezygnuje)
+K2 it 8: chce -3  stan  2        czeka
+P1 it 8: chce +4  stan  2        czeka
+P3 it 7: chce +4  stan  2        NIE (rezygnuje)
+P2 it 8: chce +4  stan  2        NIE (rezygnuje)
+K3 it 7: chce -3  stan  2        NIE (rezygnuje)
+P3 it 8: chce +4  stan  2        czeka
+P2 it 9: chce +4  stan  2        czeka
+K1 it 8: chce -3  stan  2        NIE (rezygnuje)
+K2 it 8: chce -3  stan  2        NIE (rezygnuje)
+K3 it 8: chce -3  stan  2        czeka
+P1 it 8: chce +4  stan  2        NIE (rezygnuje)
+K1 it 9: chce -3  stan  2        czeka
+P1 it 9: chce +4  stan  2        czeka
+K2 it 9: chce -3  stan  2        czeka
+P3 it 8: chce +4  stan  2        NIE (rezygnuje)
+P2 it 9: chce +4  stan  2        NIE (rezygnuje)
+P2 it10: chce +4  stan  2        czeka
+P3 it 9: chce +4  stan  2        czeka
+K3 it 8: chce -3  stan  2        NIE (rezygnuje)
+K1 it 9: chce -3  stan  2        NIE (rezygnuje)
+P1 it 9: chce +4  stan  2        NIE (rezygnuje)
+P1 it10: chce +4  stan  2        czeka
+K3 it 9: chce -3  stan  2        czeka
+K1 it10: chce -3  stan  2        czeka
+K2 it 9: chce -3  stan  2        NIE (rezygnuje)
+K2 it10: chce -3  stan  2        czeka
+P3 it 9: chce +4  stan  2        NIE (rezygnuje)
+P2 it10: chce +4  stan  2        NIE (rezygnuje)
+P3 it10: chce +4  stan  2        czeka
+P1 it10: chce +4  stan  2        NIE (rezygnuje)
+K3 it 9: chce -3  stan  2        NIE (rezygnuje)
+K1 it10: chce -3  stan  2        NIE (rezygnuje)
+K2 it10: chce -3  stan  2        NIE (rezygnuje)
+K3 it10: chce -3  stan  2        czeka
+P3 it10: chce +4  stan  2        NIE (rezygnuje)
+K3 it10: chce -3  stan  2        NIE (rezygnuje)
+
+PRODUCENCI
+ it |   P1    |   P2    |   P3    
+----+---------+---------+---------
+  1 | +4 OK   | +4 OK*  | +4 NIE  
+  2 | +4 NIE  | +4 NIE  | +4 NIE  
+  3 | +4 NIE  | +4 NIE  | +4 NIE  
+  4 | +4 NIE  | +4 NIE  | +4 NIE  
+  5 | +4 NIE  | +4 NIE  | +4 NIE  
+  6 | +4 NIE  | +4 NIE  | +4 NIE  
+  7 | +4 NIE  | +4 NIE  | +4 NIE  
+  8 | +4 NIE  | +4 NIE  | +4 NIE  
+  9 | +4 NIE  | +4 NIE  | +4 NIE  
+ 10 | +4 NIE  | +4 NIE  | +4 NIE  
+
+KONSUMENCI
+ it |   K1    |   K2    |   K3    
+----+---------+---------+---------
+  1 | -3 OK   | -3 OK*  | -3 NIE  
+  2 | -3 NIE  | -3 NIE  | -3 NIE  
+  3 | -3 NIE  | -3 NIE  | -3 NIE  
+  4 | -3 NIE  | -3 NIE  | -3 NIE  
+  5 | -3 NIE  | -3 NIE  | -3 NIE  
+  6 | -3 NIE  | -3 NIE  | -3 NIE  
+  7 | -3 NIE  | -3 NIE  | -3 NIE  
+  8 | -3 NIE  | -3 NIE  | -3 NIE  
+  9 | -3 NIE  | -3 NIE  | -3 NIE  
+ 10 | -3 NIE  | -3 NIE  | -3 NIE  
+
+Stan koncowy bufora: 2/5
+OK = od razu, OK* = po czekaniu, NIE = rezygnacja po 500 ms (nic nie zmieniono)

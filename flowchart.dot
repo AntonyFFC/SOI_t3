@@ -1,0 +1,28 @@
+digraph G {
+  rankdir=TB;
+  node [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", fillcolor="#ffffff"];
+  edge [fontname="Helvetica", fontsize=10];
+
+  start  [label="Iteracja i (1..10)", shape=oval, fillcolor="#e8eef7"];
+  los    [label="Losuj porcję k"];
+  wait   [label="sem_wait(mutex)\nwejście do sekcji krytycznej", fillcolor="#fff3d6"];
+  mozna  [label="Producent: stan + k ≤ M ?\nKonsument: stan ≥ k ?", shape=diamond, style=filled, fillcolor="#ffffff"];
+  zmien  [label="stan ± k (cała porcja)\nwypisz OK", fillcolor="#dff3df"];
+  czas   [label="Czeka dłużej\nniż 500 ms?", shape=diamond, style=filled, fillcolor="#ffffff"];
+  nie    [label="Wypisz NIE\n(stan bez zmian)", fillcolor="#f7dede"];
+  czeka  [label="Wypisz „czeka”\n(tylko za pierwszym razem)"];
+  post1  [label="sem_post(mutex)", fillcolor="#fff3d6"];
+  post2  [label="sem_post(mutex)\nusleep(1 ms)", fillcolor="#fff3d6"];
+  koniec [label="Zapisz wynik do tabeli\nlosowa przerwa 0–49 ms", shape=oval, fillcolor="#e8eef7"];
+
+  start -> los -> wait -> mozna;
+  mozna -> zmien [label="tak"];
+  mozna -> czas  [label="nie"];
+  czas  -> nie   [label="tak"];
+  czas  -> czeka [label="nie"];
+  zmien -> post1;
+  nie   -> post1;
+  czeka -> post2;
+  post2 -> wait  [label="ponów"];
+  post1 -> koniec;
+}
