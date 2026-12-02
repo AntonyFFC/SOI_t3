@@ -1,2 +1,4 @@
 bufor
 *.o
+*.log
+magazyn.txt
