@@ -4,17 +4,17 @@ digraph G {
   edge [fontname="Helvetica", fontsize=10];
 
   start   [label="Przerwa ≥ 1 s\nlosuj partię, zapisz w logu", shape=oval, fillcolor="#e8eef7"];
-  wait    [label="sem_wait(mutex)", fillcolor="#fff3d6"];
+  wait    [label="sem_wait(binarny)", fillcolor="#fff3d6"];
   czytaj  [label="Odczytaj magazyn.txt"];
   mozna   [label="Producent: stan + partia ≤ k ?\nKonsument: stan ≥ partia ?", shape=diamond, style=filled, fillcolor="#ffffff"];
   czeka   [label="chce[ja] = partia\nlog: „czeka”"];
-  post1   [label="sem_post(mutex)", fillcolor="#fff3d6"];
+  post1   [label="sem_post(binarny)", fillcolor="#fff3d6"];
   spi     [label="sem_wait(prywatny[ja])\nśpi, aż ktoś przekaże\nmu sekcję krytyczną", fillcolor="#fff3d6"];
   czytaj2 [label="Odczytaj magazyn.txt"];
   zapisz  [label="Zapisz nowy stan do magazyn.txt\n(fflush + fsync), wpis do logu", fillcolor="#dff3df"];
   ktos    [label="Czy któryś czekający\nmoże teraz działać?", shape=diamond, style=filled, fillcolor="#ffffff"];
-  przekaz [label="chce[j] = 0\nsem_post(prywatny[j])\n(mutex zostaje zajęty)", fillcolor="#fff3d6"];
-  post2   [label="sem_post(mutex)", fillcolor="#fff3d6"];
+  przekaz [label="j = najdłużej czekający\nsem_post(prywatny[j])\n(semafor binarny zostaje zajęty)", fillcolor="#fff3d6"];
+  post2   [label="sem_post(binarny)\n(jeśli wszyscy czekają lub skończyli\n→ system zablokowany)", fillcolor="#fff3d6"];
 
   start -> wait -> czytaj -> mozna;
   mozna -> zapisz [label="tak"];
