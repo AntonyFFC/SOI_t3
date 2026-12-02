@@ -98,14 +98,6 @@ P3 it 1: chce +4  stan  2        NIE (rezygnuje)
 
 Kolejność stanów jest wymuszona niezależnie od kolejności wątków: 0 → 4 → 1 → 5 → 2. W stanie 2 producent potrzebuje `stan ≤ 1`, a konsument `stan ≥ 3`, więc wszyscy czekają na siebie nawzajem. Bez timeoutu program wisiałby w nieskończoność.
 
-## Czy system może się zablokować?
-
-Tak.
-
-1. **Przez parametry (wariant 3)** – porcje niedopasowane do pojemności prowadzą do stanu, z którego nikt nie może wyjść.
-2. **Przez brak drugiej strony (wariant 2)** – po zakończeniu pracy producenta konsumenci czekają bez końca.
-3. **Przez częściowe pobieranie** – gdyby konsument brał elementy po jednym i je trzymał, dwóch konsumentów mogłoby podzielić je tak, że żaden nie ma kompletu (zakleszczenie). Sprawdzanie całej porcji w sekcji krytycznej to wyklucza.
-
 ## Wnioski
 
 1. Jeden semafor binarny wystarcza do wzajemnego wykluczania – stan nigdy nie wyszedł poza 0..M, a liczba wyprodukowanych i skonsumowanych elementów się zgadza.
