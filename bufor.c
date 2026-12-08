@@ -1,4 +1,4 @@
-/* gcc -Wall -pthread bufor.c -o bufor ; ./bufor n m a b c d k [przebiegi] */
+/* gcc -Wall -pthread bufor.c -o bufor ; ./bufor [n m a b c d k przebiegi]  (domyslne w bufor.conf) */
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdarg.h>
@@ -10,6 +10,7 @@
 #define MAX_W 10
 #define MAX_P 20
 #define MAGAZYN "magazyn.txt"
+#define KONFIG "bufor.conf"
 
 static int n, m, a, b, c, d, k, przebiegi;
 
@@ -161,22 +162,23 @@ static void *praca(void *arg)
 
 int main(int argc, char *argv[])
 {
-    if (argc < 8) {
-        fprintf(stderr, "uzycie: %s n m a b c d k [przebiegi]\n", argv[0]);
-        return 1;
-    }
-    n = atoi(argv[1]); m = atoi(argv[2]);
-    a = atoi(argv[3]); b = atoi(argv[4]);
-    c = atoi(argv[5]); d = atoi(argv[6]);
-    k = atoi(argv[7]);
-    przebiegi = argc > 8 ? atoi(argv[8]) : 0;
+    int *param[] = {&n, &m, &a, &b, &c, &d, &k, &przebiegi};
+
+    FILE *f = fopen(KONFIG, "r");           /* jedna linia: n m a b c d k przebiegi */
+    for (int i = 0; f && i < 8 && fscanf(f, "%d", param[i]) == 1; i++)
+        ;
+    if (f)
+        fclose(f);
+    for (int i = 1; i < argc && i <= 8; i++)  /* argumenty nadpisuja kolejne wartosci */
+        *param[i - 1] = atoi(argv[i]);
+
     if (n < 1 || n > MAX_W || m < 1 || m > MAX_W || a < 1 || a > b ||
         c < 1 || c > d || k < 1 || przebiegi < 0 || przebiegi > MAX_P) {
-        fprintf(stderr, "bledne parametry\n");
+        fprintf(stderr, "bledne parametry (sprawdz %s)\n", KONFIG);
         return 1;
     }
-    printf("n=%d m=%d partia P=[%d;%d] K=[%d;%d] k=%d przebiegi=%s\n\n",
-           n, m, a, b, c, d, k, przebiegi ? argv[8] : "bez konca");
+    printf("n=%d m=%d partia P=[%d;%d] K=[%d;%d] k=%d przebiegi=", n, m, a, b, c, d, k);
+    przebiegi ? printf("%d\n\n", przebiegi) : printf("bez konca\n\n");
 
     zapisz_magazyn(0);
     sem_init(&binarny, 0, 1);
